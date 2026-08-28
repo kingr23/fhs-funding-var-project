@@ -1,4 +1,6 @@
+import sys
 import pandas as pd
+
 
 from sqlalchemy import text
 
@@ -13,7 +15,11 @@ from src.backtesting import (
 # 1. Settings
 # ---------------------------------------------------------
 
-RUN_ID = 2
+if len(sys.argv) > 1:
+    RUN_ID = int(sys.argv[1])
+else:
+    RUN_ID = 2
+    
 CONFIDENCE_LEVEL = 0.99
 FORECAST_HORIZON = 10
 
