@@ -1,0 +1,9 @@
+metric,value
+Confidence level,0.99
+Window size,250.0
+Forecast horizon,10.0
+Backtesting observations,3013.0
+Observed exceedances,92.0
+Expected exceedances,30.130000000000027
+Observed hit ratio,0.030534351145038167
+Expected hit ratio,0.010000000000000009

@@ -1,0 +1,9 @@
+measure,value
+Number of forecasts,2523.0
+Observed exceedances,46.0
+Expected exceedances,25.23
+Observed exceedance rate,0.01823226317875545
+Expected exceedance rate,0.01
+Average block FHS VaR,7.501783191002568
+Maximum block FHS VaR,38.09251599175992
+Failed forecasts,0.0

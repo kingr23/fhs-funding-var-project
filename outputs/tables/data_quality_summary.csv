@@ -1,0 +1,13 @@
+Metric,Value
+Start date,2009-01-02 00:00:00
+End date,2021-12-31 00:00:00
+Observations,3285
+Duplicate dates,0
+Missing bank yields,1
+Missing OIS yields,0
+Missing government yields,0
+Mean OIS-benchmarked spread (bp),26.541834260757337
+Median OIS-benchmarked spread (bp),18.734412778887858
+Minimum OIS-benchmarked spread (bp),-2.023895281466521
+Maximum OIS-benchmarked spread (bp),155.2561685183264
+Standard deviation of daily changes (bp),1.8969324769641382

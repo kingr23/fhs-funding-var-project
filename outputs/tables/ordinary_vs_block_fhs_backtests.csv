@@ -1,0 +1,7 @@
+model,test,statistic,p_value
+750-day ordinary FHS,Kupiec unconditional coverage,16.412263797883043,5.095448985145268e-05
+750-day ordinary FHS,Christoffersen independence,232.6954099819801,1.5400441375159004e-52
+750-day ordinary FHS,Conditional coverage,249.10767377986315,8.071531366922881e-55
+750-day five-day block FHS,Kupiec unconditional coverage,13.88909425365705,0.00019392043844540654
+750-day five-day block FHS,Christoffersen independence,267.8180158357533,3.3921122410162257e-60
+750-day five-day block FHS,Conditional coverage,281.7071100894103,6.730979806337657e-62

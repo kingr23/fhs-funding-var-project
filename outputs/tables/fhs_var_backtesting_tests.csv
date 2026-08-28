@@ -1,0 +1,4 @@
+test,statistic,p_value
+Kupiec unconditional coverage,75.82639293872012,3.0973333313895476e-18
+Christoffersen independence,343.99240870194177,8.618063881129826e-77
+Conditional coverage,419.8188016406619,6.878686617628289e-92

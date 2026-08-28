@@ -1,0 +1,10 @@
+model,test,statistic,p_value
+250-day window,Kupiec unconditional coverage,26.539172249141757,2.582480869771242e-07
+250-day window,Christoffersen independence,214.44709421214924,1.4712383655111612e-48
+250-day window,Conditional coverage,240.986266461291,4.682708575851151e-53
+500-day window,Kupiec unconditional coverage,17.73800841066179,2.5351043629815393e-05
+500-day window,Christoffersen independence,228.1570364490944,1.5040736047786005e-51
+500-day window,Conditional coverage,245.89504485975618,4.0231798274230445e-54
+750-day window,Kupiec unconditional coverage,16.412263797883043,5.095448985145268e-05
+750-day window,Christoffersen independence,232.6954099819801,1.5400441375159004e-52
+750-day window,Conditional coverage,249.10767377986315,8.071531366922881e-55

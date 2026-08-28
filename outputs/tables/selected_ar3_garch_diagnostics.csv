@@ -1,0 +1,8 @@
+diagnostic,value
+"Ljung-Box residual p-value, lag 10",0.009786542706579915
+"Ljung-Box residual p-value, lag 20",6.823010473753616e-05
+"Ljung-Box squared residual p-value, lag 10",0.8459663433829601
+"Ljung-Box squared residual p-value, lag 20",0.9709059363394726
+Post-model ARCH LM p-value,0.8355867035960585
+Volatility persistence,1.000000000008163
+Convergence flag,0.0
