@@ -105,6 +105,12 @@ def load_boe_curve(file_path, sheet_name=None):
         .sort_values("date")
         .reset_index(drop=True)
     )
+    
+    for column in df.columns[1:]:
+        df[column] = pd.to_numeric(
+            df[column],
+            errors="coerce",
+    )
 
     return df
 
