@@ -1,0 +1,36 @@
+version: 2
+
+models:
+
+  - name: int_canonical_runs
+    description: "Canonical production VaR model runs used for reporting."
+
+    columns:
+
+      - name: run_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: tenor
+        data_tests:
+          - not_null
+
+      - name: model_name
+        data_tests:
+          - not_null
+
+
+  - name: int_model_performance
+    description: "Headline VaR model performance metrics."
+
+    columns:
+
+      - name: run_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: forecast_count
+        data_tests:
+          - not_null

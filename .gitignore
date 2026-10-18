@@ -6,3 +6,8 @@ data/raw/extracted/
 *.db
 *.sqlite
 *.sqlite3
+
+.venv-dbt/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/

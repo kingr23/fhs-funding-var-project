@@ -114,25 +114,99 @@ def load_boe_curve(file_path, sheet_name=None):
 
     return df
 
+def normalise_maturity_columns(df):
+    """
+    Convert maturity column labels to a consistent numeric
+    representation before combining different BoE workbooks.
+
+    This prevents equivalent headers such as 0.5 and "0.5"
+    from becoming separate columns after concatenation.
+    """
+
+    df = df.copy()
+
+    rename_map = {}
+
+    for column in df.columns:
+
+        if column in {"date", "source_file"}:
+            continue
+
+        try:
+            normalised_column = round(
+                float(
+                    str(column).strip()
+                ),
+                10,
+            )
+
+            rename_map[column] = (
+                normalised_column
+            )
+
+        except (
+            TypeError,
+            ValueError,
+        ):
+            continue
+
+    df = df.rename(
+        columns=rename_map
+    )
+
+    if df.columns.duplicated().any():
+
+        duplicated = (
+            df.columns[
+                df.columns.duplicated()
+            ]
+            .tolist()
+        )
+
+        raise ValueError(
+            "Duplicate maturity columns appeared "
+            "after normalisation: "
+            f"{duplicated}"
+        )
+
+    return df
 
 def load_curve_files(file_paths):
-    """
-    Load and concatenate multiple Bank of England curve workbooks.
 
-    Duplicate dates at file boundaries are retained only once.
-    """
     frames = []
 
     for file_path in file_paths:
-        file_path = Path(file_path)
-        curve = load_boe_curve(file_path)
-        curve["source_file"] = file_path.name
-        frames.append(curve)
 
-        print(f"Loaded {file_path.name}: {len(curve):,} rows")
+        file_path = Path(file_path)
+
+        curve = load_boe_curve(
+            file_path
+        )
+
+        # Standardise maturity headers before
+        # combining different workbook periods.
+        curve = normalise_maturity_columns(
+            curve
+        )
+
+        curve["source_file"] = (
+            file_path.name
+        )
+
+        frames.append(
+            curve
+        )
+
+        print(
+            f"Loaded {file_path.name}: "
+            f"{len(curve):,} rows"
+        )
 
     if not frames:
-        raise ValueError("No curve files were supplied.")
+
+        raise ValueError(
+            "No curve files were supplied."
+        )
 
     combined = pd.concat(
         frames,
@@ -141,7 +215,11 @@ def load_curve_files(file_paths):
     )
 
     combined = (
-        combined.drop_duplicates(subset=["date"], keep="last")
+        combined
+        .drop_duplicates(
+            subset=["date"],
+            keep="last",
+        )
         .sort_values("date")
         .reset_index(drop=True)
     )

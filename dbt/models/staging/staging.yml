@@ -1,0 +1,117 @@
+version: 2
+
+models:
+
+  - name: stg_funding_spreads
+    description: "Clean staging view of funding-spread observations."
+
+    columns:
+
+      - name: id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: date
+        data_tests:
+          - not_null
+
+      - name: tenor
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - "6M"
+                  - "1Y"
+                  - "2Y"
+                  - "5Y"
+
+      - name: bank_yield
+        data_tests:
+          - not_null
+
+      - name: ois_yield
+        data_tests:
+          - not_null
+
+      - name: spread_bp
+        data_tests:
+          - not_null
+
+
+  - name: stg_model_runs
+    description: "Model execution metadata."
+
+    columns:
+
+      - name: run_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: model_name
+        data_tests:
+          - not_null
+
+      - name: tenor
+        data_tests:
+          - not_null
+
+      - name: status
+        data_tests:
+          - not_null
+
+
+  - name: stg_var_forecasts
+    description: "Daily VaR forecasts and realised-loss outcomes."
+
+    columns:
+
+      - name: forecast_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: run_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_model_runs')
+                field: run_id
+
+      - name: forecast_date
+        data_tests:
+          - not_null
+
+      - name: var_bp
+        data_tests:
+          - not_null
+
+
+  - name: stg_backtest_results
+    description: "Stored VaR backtesting statistics."
+
+    columns:
+
+      - name: backtest_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: run_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_model_runs')
+                field: run_id
+
+      - name: sample_type
+        data_tests:
+          - not_null
+
+      - name: test_name
+        data_tests:
+          - not_null

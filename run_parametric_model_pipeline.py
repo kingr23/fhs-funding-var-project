@@ -1,3 +1,4 @@
+import sys
 import pandas as pd
 
 from sqlalchemy import text
@@ -13,7 +14,10 @@ from src.parametric_garch_model import (
 # 1. Settings
 # ---------------------------------------------------------
 
-TENOR = "1Y"
+if len(sys.argv) > 1:
+    TENOR = sys.argv[1]
+else:
+    TENOR = "1Y"
 
 WINDOW_SIZE = 750
 FORECAST_HORIZON = 10

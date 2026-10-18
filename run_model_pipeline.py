@@ -1,3 +1,4 @@
+import sys
 import pandas as pd
 
 from sqlalchemy import text
@@ -13,7 +14,10 @@ from src.fhs_model import (
 # 1. Model settings
 # ---------------------------------------------------------
 
-TENOR = "1Y"
+if len(sys.argv) > 1:
+    TENOR = sys.argv[1]
+else:
+    TENOR = "1Y"
 
 WINDOW_SIZE = 750
 FORECAST_HORIZON = 10
@@ -85,7 +89,7 @@ print("Database connection created.")
 # ---------------------------------------------------------
 
 print(
-    "\nReading 1Y funding-spread data "
+    f"\nReading {TENOR} funding-spread data "
     "from PostgreSQL..."
 )
 

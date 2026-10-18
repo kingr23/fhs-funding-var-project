@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: postgres_source
+    database: fhs_funding_var
+    schema: public
+
+    tables:
+      - name: funding_spreads
+
+      - name: model_runs
+
+      - name: var_forecasts
+
+      - name: backtest_results

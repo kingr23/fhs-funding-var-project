@@ -1,0 +1,76 @@
+version: 2
+
+models:
+
+  - name: mart_model_comparison
+    description: "Dashboard-ready comparison of canonical VaR models across funding-spread tenors."
+
+    columns:
+
+      - name: run_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: tenor
+        data_tests:
+          - not_null
+
+      - name: model_name
+        data_tests:
+          - not_null
+
+      - name: forecast_count
+        data_tests:
+          - not_null
+  - name: mart_stress_regime_performance
+    description: "VaR model performance in normal and high-volatility funding-spread regimes."
+
+    columns:
+
+      - name: run_id
+        data_tests:
+          - not_null
+
+      - name: tenor
+        data_tests:
+          - not_null
+
+      - name: model_name
+        data_tests:
+          - not_null
+
+      - name: volatility_regime
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - "Normal"
+                  - "Stress"
+  - name: mart_subperiod_performance
+    description: "VaR model performance across early, middle and late chronological subperiods."
+
+    columns:
+
+      - name: run_id
+        data_tests:
+          - not_null
+
+      - name: tenor
+        data_tests:
+          - not_null
+
+      - name: model_name
+        data_tests:
+          - not_null
+
+      - name: subperiod_number
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 1
+                  - 2
+                  - 3
