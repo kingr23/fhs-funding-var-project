@@ -74,3 +74,64 @@ models:
                   - 1
                   - 2
                   - 3
+  - name: mart_risk_monitoring
+    description: "Dashboard-ready monitoring data for canonical VaR forecasts, breaches and volatility regimes."
+
+    columns:
+
+      - name: monitoring_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: run_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_canonical_runs')
+                field: run_id
+
+      - name: tenor
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - "6M"
+                  - "1Y"
+                  - "2Y"
+                  - "5Y"
+
+      - name: model_name
+        data_tests:
+          - not_null
+
+      - name: forecast_date
+        data_tests:
+          - not_null
+
+      - name: var_bp
+        data_tests:
+          - not_null
+
+      - name: realised_loss_bp
+        data_tests:
+          - not_null
+
+      - name: var_breach_flag
+        data_tests:
+          - not_null
+
+      - name: rolling_60d_vol_bp
+        data_tests:
+          - not_null
+
+      - name: volatility_regime
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - "Normal"
+                  - "Stress"
