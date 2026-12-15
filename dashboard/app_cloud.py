@@ -263,7 +263,7 @@ subperiod["period_end"] = pd.to_datetime(
 st.sidebar.title("Risk Monitor")
 
 st.sidebar.caption(
-    "Historical 10-day funding-spread VaR analysis."
+    "Historical 10-observation funding-spread VaR analysis."
 )
 
 selected_tenor = st.sidebar.selectbox(
@@ -349,7 +349,7 @@ st.sidebar.markdown(
 
 st.sidebar.markdown(
     "99% VaR  \n"
-    "10-day horizon  \n"
+    "10-observation horizon  \n"
     "2009–2021 historical sample"
 )
 
@@ -818,7 +818,7 @@ with tab_monitoring:
                 y=risk_selection[
                     "realised_loss_bp"
                 ],
-                name="Realised 10-day loss",
+                name="Realised 10-observation loss",
                 mode="lines",
             )
         )
